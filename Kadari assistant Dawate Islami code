@@ -1,0 +1,211 @@
+-- KSR_PLUGIN_ID: qadri_assistant_loader
+-- KSR_VERSION: 1.0
+-- Qadri Assistant v1.0 - Developer: Muhammad Ramzan Qadri. Pure ASCII file.
+QA_CODE_URL = "https://raw.githubusercontent.com/ramzanjunejosahib345-star/Ramzan-n/main/Kadari%20assistant%20Dawate%20Islami%20code"
+QA_VER_URL = "https://raw.githubusercontent.com/ramzanjunejosahib345-star/Ramzan-n/main/Kadari%20assistant%20Dawat-e-Islami%20virgin"
+require "import"
+local service = service or this
+import "java.io.*"
+import "java.lang.Byte"
+import "java.lang.reflect.Array"
+import "java.util.zip.Inflater"
+import "android.os.Handler"
+import "android.os.Looper"
+import "android.app.AlertDialog"
+local EMB_VER = "1.0"
+local RUNNING = EMB_VER
+local PAYLOAD = {
+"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",
+}
+local function isUr()
+local r = false
+pcall(function() r = tostring((activity or service).getSharedPreferences("app", 0).getString("ann", "en")) == "ur" end)
+return r
+end
+local function T(en, ur) if isUr() then return ur end return en end
+local function say(t)
+local ok = pcall(function() service.speak(t) end)
+if not ok then ok = pcall(function() service.asyncSpeak(t) end) end
+if not ok then ok = pcall(function() speak(t) end) end
+if not ok then pcall(function() luajava.bindClass("android.widget.Toast").makeText(activity, t, 1).show() end) end
+end
+local function cacheFile()
+local dir = nil
+pcall(function() dir = (activity or service).getFilesDir() end)
+if dir == nil then pcall(function() dir = service.getFilesDir() end) end
+if dir == nil then return nil end
+return tostring(dir.getAbsolutePath()) .. "/qa_code.lua"
+end
+local function verParts(v)
+local t = {}
+for n in tostring(v or ""):gmatch("%d+") do t[#t + 1] = tonumber(n) end
+return t
+end
+local function isNewer(a, b)
+local x, y = verParts(a), verParts(b)
+for i = 1, math.max(#x, #y) do
+local p, q = x[i] or 0, y[i] or 0
+if p ~= q then return p > q end
+end
+return false
+end
+local function readAll(p)
+local ok, d = pcall(function()
+local f = io.open(p, "rb")
+if not f then return nil end
+local t = f:read("a")
+f:close()
+return t
+end)
+if ok then return d end
+return nil
+end
+local function inflateB64(b64)
+local data = luajava.bindClass("android.util.Base64").decode(b64, 0)
+local inf = Inflater()
+inf.setInput(data)
+local baos = ByteArrayOutputStream()
+local buf = Array.newInstance(Byte.TYPE, 65536)
+local guard = 0
+while not inf.finished() and guard < 8000 do
+local n = tonumber(inf.inflate(buf))
+if n > 0 then baos.write(buf, 0, n)
+elseif inf.needsInput() or inf.needsDictionary() then break end
+guard = guard + 1
+end
+pcall(function() inf["end"]() end)
+return tostring(baos.toString("UTF-8"))
+end
+local function embeddedCode()
+return inflateB64(table.concat(PAYLOAD))
+end
+function QA_EXTRACT(text)
+local ok, res = pcall(function()
+local parts = {}
+for line in tostring(text):gmatch("[^\r\n]+") do
+local b = line:match('^"([A-Za-z0-9+/=]+)",?$')
+if b then parts[#parts + 1] = b end
+end
+if #parts == 0 then return nil end
+return inflateB64(table.concat(parts))
+end)
+if ok then return res end
+return nil
+end
+local function startInner()
+local cf = cacheFile()
+local cached = cf and readAll(cf)
+if cached and cached:find("KSR_PLUGIN_ID:%s*qadri_assistant%s") then
+local cv = cached:match("KSR_VERSION:%s*([%d%.]+)")
+if cv and not isNewer(cv, EMB_VER) then
+pcall(function() os.remove(cf) end)
+elseif cv then
+local fn = load(cached, "=qa_update", "t", _ENV)
+if fn then
+local ok, err = pcall(fn)
+if ok then RUNNING = cv return end
+say("The updated version could not start, using the built-in version. " .. tostring(err))
+pcall(function() os.remove(cf) end)
+end
+end
+end
+local ok, err = pcall(function()
+local fn, e = load(embeddedCode(), "=qadri_assistant", "t", _ENV)
+if not fn then error("load failed: " .. tostring(e)) end
+fn()
+end)
+if not ok then say("Qadri Assistant could not start. " .. tostring(err)) end
+end
+local function httpGet(url, cb)
+local th = luajava.newInstance("java.lang.Thread", luajava.createProxy("java.lang.Runnable", {run = function()
+local res = nil
+pcall(function()
+local u = luajava.newInstance("java.net.URL", url)
+local c = u.openConnection()
+c.setConnectTimeout(15000)
+c.setReadTimeout(30000)
+if c.getResponseCode() ~= 200 then error("HTTP") end
+local ins = c.getInputStream()
+local bos = luajava.newInstance("java.io.ByteArrayOutputStream")
+local buf = Array.newInstance(Byte.TYPE, 16384)
+while true do
+local n = ins.read(buf)
+if n == nil or n < 0 then break end
+bos.write(buf, 0, n)
+end
+ins.close()
+res = tostring(luajava.newInstance("java.lang.String", bos.toByteArray(), "UTF-8"))
+end)
+pcall(function()
+Handler(Looper.getMainLooper()).post(luajava.createProxy("java.lang.Runnable", {run = function() pcall(cb, res) end}))
+end)
+end}))
+th.start()
+end
+local function getTry(base, cb)
+local sfx = {"", ".txt", "."}
+local i = 0
+local function nxt()
+i = i + 1
+if i > #sfx then cb(nil) return end
+httpGet(base .. sfx[i], function(res)
+if res and #res > 0 then cb(res) else nxt() end
+end)
+end
+nxt()
+end
+local function performUpdate(newV)
+say(T("Downloading the update", "\u{627}\u{67e}\u{688}\u{6cc}\u{679} \u{688}\u{627}\u{624}\u{646}\u{644}\u{648}\u{688} \u{6c1}\u{648} \u{631}\u{6c1}\u{6cc} \u{6c1}\u{6d2}"))
+getTry(QA_CODE_URL, function(text)
+local code = text and QA_EXTRACT(text)
+if not code then say(T("The update could not be downloaded", "\u{627}\u{67e}\u{688}\u{6cc}\u{679} \u{688}\u{627}\u{624}\u{646}\u{644}\u{648}\u{688} \u{646}\u{6c1}\u{6cc}\u{6ba} \u{6c1}\u{648} \u{633}\u{6a9}\u{6cc}")) return end
+if not code:find("KSR_PLUGIN_ID:%s*qadri_assistant%s") then say(T("The update file is not correct, so it was not installed", "\u{627}\u{67e}\u{688}\u{6cc}\u{679} \u{6a9}\u{6cc} \u{641}\u{627}\u{626}\u{644} \u{62f}\u{631}\u{633}\u{62a} \u{646}\u{6c1}\u{6cc}\u{6ba}\u{60c} \u{627}\u{633} \u{644}\u{6cc}\u{6d2} \u{627}\u{646}\u{633}\u{679}\u{627}\u{644} \u{646}\u{6c1}\u{6cc}\u{6ba} \u{6c1}\u{648}\u{626}\u{6cc}")) return end
+local cv = code:match("KSR_VERSION:%s*([%d%.]+)")
+if not cv or not isNewer(cv, EMB_VER) then say(T("The update file is not newer, so it was not installed", "\u{627}\u{67e}\u{688}\u{6cc}\u{679} \u{6a9}\u{6cc} \u{641}\u{627}\u{626}\u{644} \u{646}\u{626}\u{6cc} \u{646}\u{6c1}\u{6cc}\u{6ba}\u{60c} \u{627}\u{633} \u{644}\u{6cc}\u{6d2} \u{627}\u{646}\u{633}\u{679}\u{627}\u{644} \u{646}\u{6c1}\u{6cc}\u{6ba} \u{6c1}\u{648}\u{626}\u{6cc}")) return end
+local cf = cacheFile()
+if not cf then say(T("The update could not be saved on this phone", "\u{627}\u{67e}\u{688}\u{6cc}\u{679} \u{627}\u{633} \u{641}\u{648}\u{646} \u{645}\u{6cc}\u{6ba} \u{645}\u{62d}\u{641}\u{648}\u{638} \u{646}\u{6c1}\u{6cc}\u{6ba} \u{6c1}\u{648} \u{633}\u{6a9}\u{6cc}")) return end
+local ok = pcall(function()
+local f = io.open(cf, "wb")
+f:write(code)
+f:close()
+end)
+if ok then say(T("Version " .. cv .. " is installed. Close Qadri Assistant and open it again", "\u{648}\u{631}\u{698}\u{646} " .. cv .. " \u{627}\u{646}\u{633}\u{679}\u{627}\u{644} \u{6c1}\u{648} \u{6af}\u{6cc}\u{627}\u{6d4} \u{642}\u{627}\u{62f}\u{631}\u{6cc} \u{627}\u{633}\u{633}\u{679}\u{646}\u{679} \u{628}\u{646}\u{62f} \u{6a9}\u{631} \u{6a9}\u{6d2} \u{62f}\u{648}\u{628}\u{627}\u{631}\u{6c1} \u{6a9}\u{6be}\u{648}\u{644}\u{6cc}\u{6ba}")) else say(T("The update could not be saved", "\u{627}\u{67e}\u{688}\u{6cc}\u{679} \u{645}\u{62d}\u{641}\u{648}\u{638} \u{646}\u{6c1}\u{6cc}\u{6ba} \u{6c1}\u{648} \u{633}\u{6a9}\u{6cc}")) end
+end)
+end
+local function checkUpdate(manual)
+getTry(QA_VER_URL, function(res)
+local v = res and tostring(res):match("(%d+%.%d+[%.%d]*)")
+if not v then
+if manual then say(T("Could not check for updates. Please check the internet", "\u{627}\u{67e}\u{688}\u{6cc}\u{679} \u{686}\u{6cc}\u{6a9} \u{646}\u{6c1}\u{6cc}\u{6ba} \u{6c1}\u{648} \u{633}\u{6a9}\u{6cc}\u{6d4} \u{627}\u{646}\u{679}\u{631}\u{646}\u{6cc}\u{679} \u{62f}\u{6cc}\u{6a9}\u{6be}\u{6cc}\u{6ba}")) end
+return
+end
+if not isNewer(v, RUNNING) then
+if manual then say(T("You are using the latest version " .. RUNNING, "\u{622}\u{67e} \u{62a}\u{627}\u{632}\u{6c1} \u{62a}\u{631}\u{6cc}\u{646} \u{648}\u{631}\u{698}\u{646} " .. RUNNING .. " \u{686}\u{644}\u{627} \u{631}\u{6c1}\u{6d2} \u{6c1}\u{6cc}\u{6ba}")) end
+return
+end
+local shown = pcall(function()
+local b = AlertDialog.Builder(activity)
+b.setTitle("Qadri Assistant update")
+b.setMessage(T("A new version " .. v .. " is available. You are using " .. RUNNING .. ". Update now?", "\u{646}\u{6cc}\u{627} \u{648}\u{631}\u{698}\u{646} " .. v .. " \u{645}\u{648}\u{62c}\u{648}\u{62f} \u{6c1}\u{6d2}\u{6d4} \u{622}\u{67e} " .. RUNNING .. " \u{686}\u{644}\u{627} \u{631}\u{6c1}\u{6d2} \u{6c1}\u{6cc}\u{6ba}\u{6d4} \u{627}\u{628}\u{6be}\u{6cc} \u{627}\u{67e}\u{688}\u{6cc}\u{679} \u{6a9}\u{631}\u{6cc}\u{6ba}\u{61f}"))
+b.setPositiveButton("Update now", {onClick = function() performUpdate(v) end})
+b.setNegativeButton("Later", nil)
+b.create().show()
+end)
+if not shown then performUpdate(v) end
+end)
+end
+function QA_CHECK_UPDATE() checkUpdate(true) end
+startInner()
+pcall(function()
+Handler(Looper.getMainLooper()).postDelayed(luajava.createProxy("java.lang.Runnable", {run = function() pcall(checkUpdate) end}), 5000)
+end)
